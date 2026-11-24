@@ -8,6 +8,7 @@ alias v='nvim'
 alias c='clear'
 alias z='zathura'
 alias s='setsid -f alacritty --working-directory="$PWD" >/dev/null 2>&1'
+alias diff='diff --color'
 alias gdb='gdb --quiet'
 alias bc="bc --quiet"
 alias t='task'
