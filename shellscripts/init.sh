@@ -1,7 +1,6 @@
 setopt NO_NOTIFY
 setopt INTERACTIVE_COMMENTS
-export PROMPT=$'\n%B%U%F{yellow}%~/%f%u%b '
-export CS231_TRACE_DIR="/home/akshit/Lab-DLDCA/traces"
+#export PROMPT=$'\n%B%U%F{yellow}%~/%f%u%b '
 
 # Sourcing shellscripts
 source ~/shellscripts/aliases.sh

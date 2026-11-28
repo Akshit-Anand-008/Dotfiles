@@ -27,7 +27,7 @@ vim.opt.shiftwidth = 4     -- Size of an indent
 vim.opt.autoindent = true  -- Copy indent from current line
 vim.opt.smartindent = true -- Copy indent from current line
 vim.opt.breakindent = true -- Wrapped lines keep indentation
-vim.opt.expandtab = true   -- Use spaces instead of tabs
+-- vim.opt.expandtab = true   -- Use spaces instead of tabs
 vim.opt.shiftround = true  -- Round indent to multiple of shiftwidth
 vim.opt.formatoptions = "j]rqtc"
 
