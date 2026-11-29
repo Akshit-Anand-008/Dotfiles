@@ -41,14 +41,16 @@ vim.opt.inccommand = "split" -- Preview search/replace in a split window
 -- Visuals
 vim.opt.list = true -- Show invisible characters
 vim.opt.listchars = {
-    tab = "» ",
-    trail = "·",
-    nbsp = "␣",
-    -- eol = "↲"
+	-- tab = "» ",
+	-- tab = "  ",
+	tab = "| ",
+	trail = "·",
+	nbsp = "␣",
+	-- eol = "↲"
 }
 
 -- Configure ripgrep for global searching
 if vim.fn.executable("rg") == 1 then
-    vim.opt.grepprg = "rg --vimgrep"
-    vim.opt.grepformat = "%f:%l:%c:%m"
+	vim.opt.grepprg = "rg --vimgrep"
+	vim.opt.grepformat = "%f:%l:%c:%m"
 end

@@ -1,91 +1,94 @@
 --Spell Check
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "tex", "markdown", "text" },
-    callback = function()
-        vim.opt_local.spelllang = "en_us"
-        vim.opt_local.spell = true
-        vim.opt_local.spellcapcheck = ""
-        vim.opt_local.linebreak = true
-        vim.keymap.set("i", "<C-s>", "<c-g>u<Esc>[s1z=`]a<c-g>u", { buf = 0 })
-        vim.keymap.set({ "n", "x" }, "j", "gj", { buf = 0 })
-        vim.keymap.set({ "n", "x" }, "k", "gk", { buf = 0 })
-    end,
+	pattern = { "tex", "markdown", "text" },
+	callback = function()
+		vim.opt_local.spelllang = "en_us"
+		vim.opt_local.spell = true
+		vim.opt_local.spellcapcheck = ""
+		vim.opt_local.linebreak = true
+		vim.keymap.set("i", "<C-s>", "<c-g>u<Esc>[s1z=`]a<c-g>u", { buf = 0 })
+		vim.keymap.set({ "n", "x" }, "j", "gj", { buf = 0 })
+		vim.keymap.set({ "n", "x" }, "k", "gk", { buf = 0 })
+	end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "markdown" },
-    callback = function()
-        vim.opt_local.conceallevel = 2
-    end,
+	pattern = { "markdown" },
+	callback = function()
+		vim.opt_local.conceallevel = 2
+	end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "tex" },
-    callback = function()
-        pcall(vim.keymap.del, "i", "[", { buf = 0 })
-    end,
+	pattern = { "tex" },
+	callback = function()
+		pcall(vim.keymap.del, "i", "[", { buf = 0 })
+	end,
 })
 
 -- Tab key default behaviour for some files
 vim.api.nvim_create_autocmd("FileType", {
-    pattern = { "make", "tsv" },
-    callback = function()
-        vim.opt_local.expandtab = false
-    end,
+	pattern = { "make", "tsv" },
+	callback = function()
+		vim.opt_local.expandtab = false
+	end,
 })
 
 -- Calling treesitter
 vim.api.nvim_create_autocmd("FileType", {
-    callback = function(args)
-        local buf = args.buf
-        local ft = vim.bo[buf].filetype
-        local lang = vim.treesitter.language.get_lang(ft)
-        if not lang then return end
-        local ok_add = pcall(vim.treesitter.language.add, lang)
-        if not ok_add then return end
-        vim.schedule(function()
-            if vim.api.nvim_buf_is_valid(buf) then
-                pcall(vim.treesitter.start, buf, lang)
-            end
-        end)
-    end
+	callback = function(args)
+		local buf = args.buf
+		local ft = vim.bo[buf].filetype
+		local lang = vim.treesitter.language.get_lang(ft)
+		if not lang then return end
+		local ok_add = pcall(vim.treesitter.language.add, lang)
+		if not ok_add then return end
+		vim.schedule(function()
+			if vim.api.nvim_buf_is_valid(buf) then
+				pcall(vim.treesitter.start, buf, lang)
+			end
+		end)
+	end
 })
 
 -- Higlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-    callback = function() vim.hl.on_yank() end,
+	callback = function() vim.hl.on_yank() end,
 })
 
 -- Force options
 vim.api.nvim_create_autocmd({ "FileType" }, {
-    callback = function()
-        vim.opt_local.formatoptions = {
-            t = true, c = true, r = true, o = false, q = true, ["]"] = true, j = true,
-        }
-    end
+	callback = function()
+		vim.opt_local.formatoptions = {
+			t = true, c = true, r = true, o = false, q = true, ["]"] = true, j = true,
+		}
+	end
 })
 
 -- Return to last cursor position
 vim.api.nvim_create_autocmd("BufReadPost", {
-    callback = function()
-        if vim.o.diff then return end
-        local last_pos = vim.api.nvim_buf_get_mark(0, '"')
-        local last_line = vim.api.nvim_buf_line_count(0)
-        local row = last_pos[1]
-        if row < 1 or row > last_line then return end
-        pcall(vim.api.nvim_win_set_cursor, 0, last_pos)
-    end,
+	callback = function()
+		if vim.o.diff then return end
+		local last_pos = vim.api.nvim_buf_get_mark(0, '"')
+		local last_line = vim.api.nvim_buf_line_count(0)
+		local row = last_pos[1]
+		if row < 1 or row > last_line then return end
+		pcall(vim.api.nvim_win_set_cursor, 0, last_pos)
+	end,
 })
 
 -- Auto loading templates
-vim.api.nvim_create_autocmd("BufNewFile", {
-    callback = function()
-        local ext = vim.fn.expand("%:e")
-        local snippet = vim.fn.expand("~/Templates/template." .. ext)
-        if vim.fn.filereadable(snippet) == 1 then
-            vim.cmd("0r " .. snippet)
-            vim.cmd("normal! G")
-            vim.cmd('normal! "_dd')
-        end
-    end,
+vim.api.nvim_create_autocmd({ "BufNewFile", "BufReadPost" }, {
+	callback = function()
+		local is_empty = vim.fn.line("$") == 1 and vim.fn.getline(1) == ""
+		if vim.bo.buftype ~= "" or not is_empty then return end
+		local ext = vim.fn.expand("%:e")
+		if ext == "" then return end
+		local snippet = vim.fn.expand("~/Templates/template." .. ext)
+		if vim.fn.filereadable(snippet) == 1 then
+			vim.cmd("0r " .. snippet)
+			vim.cmd("normal! G")
+			vim.cmd('normal! "_dd')
+		end
+	end,
 })

@@ -8,20 +8,20 @@ keymap('t', "<C-q>", [[<C-\><C-n>]])
 keymap('i', "<C-l>", "<right>")
 keymap({ 'n', 'i', 'x', 't' }, "<C-Tab>", [[<C-\><C-n><C-w>w]])
 keymap('n', "<Esc>", function()
-    vim.cmd.nohlsearch()
-    vim.cmd.update()
+	vim.cmd.nohlsearch()
+	vim.cmd.update()
 end)
 
 keymap('n', "<S-CR>", "O<Esc>")
 keymap('n', "<CR>", function()
-    return (vim.bo.buftype == "nofile") and "<CR>" or "o<Esc>"
+	return (vim.bo.buftype == "nofile") and "<CR>" or "o<Esc>"
 end, { expr = true })
 
 keymap({ 'n', 'x' }, "j", function()
-    return vim.v.count > 1 and "m'" .. vim.v.count .. "j" or "j"
+	return vim.v.count > 1 and "m'" .. vim.v.count .. "j" or "j"
 end, { expr = true })
 keymap({ 'n', 'x' }, "k", function()
-    return vim.v.count > 1 and "m'" .. vim.v.count .. "k" or "k"
+	return vim.v.count > 1 and "m'" .. vim.v.count .. "k" or "k"
 end, { expr = true })
 
 keymap('n', "R", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
@@ -49,35 +49,35 @@ keymap({ 'x', 'o' }, 'ig', ":<C-u>normal! ggVG<CR>", { silent = true })
 keymap('n', "gl", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 
 keymap('n', "<leader>c", function()
-    if vim.fn.getqflist({ winid = 0 }).winid > 0 then vim.cmd.cclose() else vim.cmd.copen() end
+	if vim.fn.getqflist({ winid = 0 }).winid > 0 then vim.cmd.cclose() else vim.cmd.copen() end
 end, { desc = "Toggle Quickfix Window" })
 
 -- Smart print
 local templates = {
-    rust       = 'println!("");<Esc>2hi',
-    python     = 'print()<left>',
-    lua        = 'print()<left>',
-    javascript = 'console.log()<left>',
-    go         = 'fmt.Println()<left>',
-    c          = [[printf("\n");<Esc>4hi]],
-    cpp        = 'std::cout <<  << std::endl;<Esc>13hi',
-    tex        = '$$<left>',
-    -- markdown   = '&nbsp;'
-    markdown   = '**<left>',
+	rust       = 'println!("");<Esc>2hi',
+	python     = 'print()<left>',
+	lua        = 'print()<left>',
+	javascript = 'console.log()<left>',
+	go         = 'fmt.Println()<left>',
+	c          = [[printf("\n");<Esc>4hi]],
+	cpp        = 'std::cout <<  << std::endl;<Esc>13hi',
+	tex        = '$$<left>',
+	-- markdown   = '&nbsp;'
+	markdown   = '**<left>',
 }
 local function smart_print()
-    local ft = vim.bo.filetype
-    return templates[ft] and ("<C-g>u" .. templates[ft]) or ""
+	local ft = vim.bo.filetype
+	return templates[ft] and ("<C-g>u" .. templates[ft]) or ""
 end
 keymap('i', "<C-j>", smart_print, { expr = true })
 
 keymap({ 'n', 'i', 'x' }, "<C-z>", vim.cmd.wqall)
 keymap('i', "<C-c>", "<Esc>")
 keymap("n", "<C-c>", function()
-    vim.cmd.wall()
-    if vim.bo.filetype == "help" or vim.bo.filetype == "netrw" or vim.bo.filetype == "pager" then
-        vim.cmd.bdelete()
-    else
-        require("mini.bufremove").delete()
-    end
+	vim.cmd.wall()
+	if vim.bo.filetype == "help" or vim.bo.filetype == "netrw" or vim.bo.filetype == "pager" then
+		vim.cmd.bdelete()
+	else
+		require("mini.bufremove").delete()
+	end
 end)
