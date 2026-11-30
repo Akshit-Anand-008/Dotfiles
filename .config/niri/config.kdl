@@ -58,16 +58,11 @@ layout {
         position "left"
         gaps-between-tabs 2
         corner-radius 0
-        active-color "pink"
-        inactive-color "gray"
-        urgent-color "red"
     }
 
     focus-ring {
         on
         width 2
-        active-color "#7fc8ff"
-        inactive-color "#505050"
     }
 
     shadow {
@@ -253,3 +248,5 @@ layer-rule {
         blur false
     }
 }
+
+include "noctalia.kdl"
