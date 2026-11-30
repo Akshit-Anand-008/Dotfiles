@@ -2,9 +2,9 @@
 export PATH="$PATH:$HOME/bin"
 export PATH="$PATH:$HOME/.local/bin"
 
-# XDG & GTK & QT
+# Wayland & GTK & QT
 export XDG_CURRENT_DESKTOP=niri
-export QT_QPA_PLATFORMTHEME=gtk3
+export QT_QPA_PLATFORMTHEME=xdgdesktopportal
 export GTK_USE_PORTAL=1
 export GDK_DEBUG=portals
 

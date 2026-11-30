@@ -2,7 +2,9 @@ schema_version = 1
 
 [browser]
 chooser_start_folder = "last"
+list_icon_size = 64
 restore_last_window = true
 show_preview = false
 terminal_command = "alacritty"
 typing_mode = "filter"
+view_mode = "list"
