@@ -10,7 +10,7 @@ lock_before_suspend = true
 monitors = []
 transition = []
 transition_duration = 0
-wallpaper = ""
+wallpaper = "/home/akshit/Pictures/Wallpapers/kanagawa.jpg"
 
 [lockscreen_widgets]
 enabled = true

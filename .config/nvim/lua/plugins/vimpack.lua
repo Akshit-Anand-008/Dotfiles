@@ -7,7 +7,7 @@ vim.pack.add({
 	'https://github.com/lewis6991/gitsigns.nvim',
 	'https://github.com/HiPhish/rainbow-delimiters.nvim',
 	'https://github.com/windwp/nvim-autopairs',
-	-- 'https://github.com/lukas-reineke/indent-blankline.nvim',
+	'https://github.com/lukas-reineke/indent-blankline.nvim',
 	'https://github.com/mbbill/undotree',
 	'https://github.com/CRAG666/code_runner.nvim',
 	'https://github.com/folke/flash.nvim',
@@ -24,7 +24,7 @@ require "plugins.statusline"
 require "plugins.undotree"
 require "plugins.surround"
 require "nvim-autopairs".setup()
--- require "ibl".setup({ indent = { char = "▏" } })
+require "ibl".setup({ indent = { char = "▏" } })
 require "plugins.auto-sessions"
 require "plugins.textobjects"
 require "plugins.fzf"

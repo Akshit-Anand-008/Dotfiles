@@ -2,20 +2,25 @@
 export PATH="$PATH:$HOME/bin"
 export PATH="$PATH:$HOME/.local/bin"
 
+# XDG & GTK & QT
+export XDG_CURRENT_DESKTOP=niri
+export QT_QPA_PLATFORMTHEME=gtk3
+export GTK_USE_PORTAL=1
+export GDK_DEBUG=portals
+
+# Language
 export LANG=en_US.UTF-8
 export LC_ALL=en_US.UTF-8
 
+# Applications
 export EDITOR=nvim
 export VISUAL=nvim
 export MANPAGER="nvim +Man!"
+export TERMINAL=alacritty
 
+# Directories
 export NB_DIR="$HOME/NoteBooks"
 export DIARY_PATH="$NB_DIR/Diary"
-
-# QT & GTK
-export QT_QPA_PLATFORMTHEME=gtk3
-#export GTK_USE_PORTAL=1
-#export GDK_DEBUG=portals
 
 # FZF
 export FZF_DEFAULT_OPTS="--cycle"
