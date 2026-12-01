@@ -10,7 +10,8 @@ set hidden autowrite
 set undofile noswapfile
 set splitbelow splitright
 set wildmenu wildmode=longest:full,full
-set cursorline scrolloff=4
+set cursorline cursorlineopt=number
+set scrolloff=4 mouse=a
 set ignorecase smartcase incsearch
 set shiftwidth=4 tabstop=4 softtabstop=4
 set autoindent smartindent

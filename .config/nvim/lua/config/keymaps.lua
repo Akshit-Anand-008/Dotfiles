@@ -62,7 +62,6 @@ local templates = {
 	c          = [[printf("\n");<Esc>4hi]],
 	cpp        = 'std::cout <<  << std::endl;<Esc>13hi',
 	tex        = '$$<left>',
-	-- markdown   = '&nbsp;'
 	markdown   = '**<left>',
 }
 local function smart_print()

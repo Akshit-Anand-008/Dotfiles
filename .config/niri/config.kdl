@@ -1,5 +1,9 @@
 prefer-no-csd
 
+workspace "A"
+workspace "B"
+workspace "C"
+
 input {
     keyboard {
         repeat-rate 30
@@ -224,23 +228,24 @@ window-rule {
 }
 
 window-rule {
-    match app-id="luciole"
+    match app-id="luciole|Calculator"
     open-maximized-to-edges false
+}
+
+window-rule {
+	match app-id="firefox"
+	open-on-workspace "B"
+}
+
+window-rule {
+	match app-id="org.kde.okular|discord"
+	open-on-workspace "C"
 }
 
 window-rule {
     match title="nnn"
     open-maximized-to-edges false
     open-floating true
-}
-
-window-rule {
-    match app-id="Calculator"
-    open-maximized-to-edges false
-    draw-border-with-background false
-    // open-floating true
-    // default-column-width { proportion 0.4; }
-    // default-window-height { proportion 0.5; }
 }
 
 layer-rule {

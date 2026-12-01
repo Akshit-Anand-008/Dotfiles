@@ -35,6 +35,9 @@ case "$selection" in
     "Files")
     ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
     myopen "$ans";;
+	# alacritty --title="nnn" -e nnn -p "$NNN_PICK" "$HOME"
+	# ans=$(cat "$NNN_PICK")
+	# myopen "$ans";;
 
     "$wifi")
     nmcli radio wifi on

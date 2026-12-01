@@ -1,5 +1,5 @@
 [Default Applications]
-inode/directory=thunar.desktop
+inode/directory=dev.noctalia.luciole.desktop
 
 video/mp4=mpv.desktop
 
