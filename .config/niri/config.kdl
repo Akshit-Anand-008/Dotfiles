@@ -12,7 +12,7 @@ input {
         // numlock
     }
     touchpad {
-        off
+        // off
         tap
         dwt
         // dwtp
@@ -76,6 +76,7 @@ layout {
 
 spawn-at-startup "noctalia"
 spawn-at-startup "alacritty"
+spawn-at-startup "firefox"
 screenshot-path "~/Pictures/Screenshots/Screenshot_%Y-%m-%d_%H-%M-%S.png"
 
 binds {

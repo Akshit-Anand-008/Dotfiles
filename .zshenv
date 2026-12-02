@@ -3,7 +3,7 @@ export PATH="$PATH:$HOME/bin"
 export PATH="$PATH:$HOME/.local/bin"
 
 # Wayland & GTK & QT
-export XDG_CURRENT_DESKTOP=niri
+export XDG_CURRENT_DESKTOP=mango
 export QT_QPA_PLATFORMTHEME=xdgdesktopportal
 export GTK_USE_PORTAL=1
 export GDK_DEBUG=portals
