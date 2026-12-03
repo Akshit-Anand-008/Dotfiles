@@ -28,3 +28,4 @@ case "${1:-fullscreen}" in
   *) grim "$filepath" ;;
 esac
 wl-copy < "$filepath"
+notify-send --icon "$filepath" "Screenshot Captured"
