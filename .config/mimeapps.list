@@ -1,5 +1,6 @@
 [Default Applications]
 inode/directory=dev.noctalia.luciole.desktop
+; inode/directory=nnn.desktop
 
 video/mp4=mpv.desktop
 
