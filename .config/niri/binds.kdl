@@ -1,0 +1,123 @@
+binds {
+    Mod+O repeat=false  { toggle-overview; }
+    Mod+Q repeat=false  { close-window; }
+    Mod+Shift+Slash repeat=false { show-hotkey-overlay; }
+
+    Mod+Return repeat=false  { spawn "alacritty"; }
+    Mod+B repeat=false       { spawn "firefox"; }
+    Mod+E repeat=false       { spawn "luciole"; }
+
+    Mod+Space repeat=false   { spawn-sh "noctalia msg panel-toggle launcher"; }
+    Mod+C repeat=false       { spawn-sh "noctalia msg panel-toggle clipboard"; }
+    Mod+W repeat=false       { spawn-sh "noctalia msg panel-toggle launcher /win"; }
+    Mod+I repeat=false       { spawn-sh "/home/akshit/launcherscripts/first.sh"; }
+    Mod+P repeat=false       { spawn-sh "noctalia msg panel-toggle control-center system"; }
+
+    Mod+F repeat=false       { maximize-column; }
+    Mod+Shift+F repeat=false { maximize-window-to-edges; }
+    Mod+M repeat=false       { spawn-sh "noctalia msg bar-toggle"; }
+
+    Mod+Z repeat=false       { power-off-monitors; }
+    Mod+X repeat=false       { spawn-sh "noctalia msg panel-toggle session"; }
+    Mod+Shift+Z repeat=false { spawn-sh "systemctl suspend"; }
+    Mod+Shift+X repeat=false { spawn-sh "systemctl poweroff"; }
+
+    Mod+H       { focus-column-left-or-last; }
+    Mod+L       { focus-column-right-or-first; }
+    Mod+J       { focus-window-or-workspace-down; }
+    Mod+K       { focus-window-or-workspace-up; }
+    Mod+Shift+J { focus-workspace-down; }
+    Mod+Shift+K { focus-workspace-up; }
+
+    Mod+Left    { move-column-left; }
+    Mod+Right   { move-column-right; }
+    Mod+Down    { move-window-down-or-to-workspace-down; }
+    Mod+Up      { move-window-up-or-to-workspace-up; }
+
+    Mod+Shift+Down  { move-column-to-workspace-down; }
+    Mod+Shift+Up    { move-column-to-workspace-up; }
+
+    Mod+Shift+Right { move-workspace-down; }
+    Mod+Shift+Left  { move-workspace-up; }
+
+    Mod+Home       { focus-column-first; }
+    Mod+End        { focus-column-last; }
+    Mod+Shift+Home { move-column-to-first; }
+    Mod+Shift+End  { move-column-to-last; }
+
+    Mod+R       { switch-preset-column-width; }
+    Mod+Shift+R { switch-preset-column-width-back; }
+    Mod+Ctrl+R  { expand-column-to-available-width; }
+    Mod+T       { switch-preset-window-height; }
+    Mod+Shift+T { switch-preset-window-height-back; }
+    Mod+Ctrl+T  { reset-window-height; }
+
+    Mod+Shift+V { toggle-window-floating; }
+    Mod+V       { switch-focus-between-floating-and-tiling; }
+
+    Mod+Minus { set-column-width "-10%"; }
+    Mod+Equal { set-column-width "+10%"; }
+
+    Mod+Shift+Minus { set-window-height "-10%"; }
+    Mod+Shift+Equal { set-window-height "+10%"; }
+
+    Mod+S       { screenshot; }
+    Mod+Shift+S { screenshot-window; }
+    Print       { screenshot-screen; }
+
+    Mod+BracketLeft  { consume-or-expel-window-left; }
+    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Semicolon    { toggle-column-tabbed-display; }
+    Mod+Comma        { consume-window-into-column; }
+    Mod+Period       { expel-window-from-column; }
+
+    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05+ -l 1.0"; }
+    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.05-"; }
+    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    XF86AudioMicMute     allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"; }
+
+    XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
+    XF86AudioStop        allow-when-locked=true { spawn-sh "playerctl stop"; }
+    XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
+    XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
+
+    XF86MonBrightnessUp allow-when-locked=true   { spawn "brightnessctl" "--class=backlight" "set" "+5%"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "brightnessctl" "--class=backlight" "set" "5%-"; }
+
+    Mod+WheelScrollDown      cooldown-ms=150  { focus-workspace-down; }
+    Mod+WheelScrollUp        cooldown-ms=150  { focus-workspace-up; }
+    Mod+Shift+WheelScrollDown cooldown-ms=150 { move-column-to-workspace-down; }
+    Mod+Shift+WheelScrollUp   cooldown-ms=150 { move-column-to-workspace-up; }
+
+    Mod+WheelScrollRight       { focus-column-left; }
+    Mod+WheelScrollLeft        { focus-column-right; }
+    Mod+Shift+WheelScrollRight { move-column-left; }
+    Mod+Shift+WheelScrollLeft  { move-column-right; }
+
+    Mod+Ctrl+WheelScrollDown       { focus-column-right-or-first; }
+    Mod+Ctrl+WheelScrollUp         { focus-column-left-or-last; }
+    Mod+Ctrl+Shift+WheelScrollDown { move-column-left; }
+    Mod+Ctrl+Shift+WheelScrollUp   { move-column-right; }
+
+    Mod+1 { focus-workspace 1; }
+    Mod+2 { focus-workspace 2; }
+    Mod+3 { focus-workspace 3; }
+    Mod+4 { focus-workspace 4; }
+    Mod+5 { focus-workspace 5; }
+    Mod+6 { focus-workspace 6; }
+    Mod+7 { focus-workspace 7; }
+    Mod+8 { focus-workspace 8; }
+    Mod+9 { focus-workspace 9; }
+
+    Mod+Shift+1 { move-column-to-workspace 1; }
+    Mod+Shift+2 { move-column-to-workspace 2; }
+    Mod+Shift+3 { move-column-to-workspace 3; }
+    Mod+Shift+4 { move-column-to-workspace 4; }
+    Mod+Shift+5 { move-column-to-workspace 5; }
+    Mod+Shift+6 { move-column-to-workspace 6; }
+    Mod+Shift+7 { move-column-to-workspace 7; }
+    Mod+Shift+8 { move-column-to-workspace 8; }
+    Mod+Shift+9 { move-column-to-workspace 9; }
+
+    Mod+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
+}

@@ -1,0 +1,34 @@
+window-rule {
+    open-maximized-to-edges true
+    geometry-corner-radius 0
+    clip-to-geometry true
+    background-effect {
+        blur false
+    }
+}
+
+window-rule {
+    match app-id="luciole|Calculator"
+    open-maximized-to-edges false
+}
+
+window-rule {
+	match app-id="firefox"
+	open-on-workspace "B"
+}
+
+window-rule {
+	match app-id="org.kde.okular"
+	open-on-workspace "C"
+}
+
+window-rule {
+	match app-id="discord"
+	open-on-workspace "D"
+}
+
+window-rule {
+    match title="nnn"
+    open-maximized-to-edges false
+    open-floating true
+}
