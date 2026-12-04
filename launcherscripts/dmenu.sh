@@ -27,11 +27,6 @@ selection=$(printf '%s\n' "${options[@]}" | fuzzel --dmenu)
 case "$selection" in
 	"Calculator")
 	alacritty --class="Calculator" -e fend;;
-	# expr=$(printf '' | fuzzel --dmenu --prompt="calc > ") || exit 0
-	# [[ -z "$expr" ]] && exit 0
-	# result=$(fend "$expr" 2>&1)
-	# printf '%s' "$result" | wl-copy
-	# notify-send "$expr" "$result";;
 
 	"Files")
 	ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
@@ -45,5 +40,8 @@ case "$selection" in
 	"$HOME/launcherscripts/wifi.sh";;
 
 	*)
+	result=$(echo "scale=2;$selection" | bc -l)
+	"$result" | wl-copy
+	notify-send "$result"
 	exit 0 ;;
 esac

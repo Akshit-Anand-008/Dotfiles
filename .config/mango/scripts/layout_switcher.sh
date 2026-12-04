@@ -14,3 +14,5 @@ available_layouts=(
 	)
 layout=$(printf '%s\n' "${available_layouts[@]}" | fuzzel -d)
 mmsg dispatch setlayout,$layout
+
+notify-send "$layout" "layout changed to"
