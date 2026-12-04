@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 
+# layout support: tile,scroller,grid,deck,monocle,center_tile,vertical_tile,vertical_scroller,dwindle
 available_layouts=(
 	"tile"
+	"vertical_tile"
 	"dwindle"
 	"center_tile"
 	"scroller"

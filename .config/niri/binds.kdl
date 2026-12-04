@@ -6,18 +6,20 @@ binds {
     Mod+Return repeat=false  { spawn "alacritty"; }
     Mod+B repeat=false       { spawn "firefox"; }
     Mod+E repeat=false       { spawn "luciole"; }
+    // Mod+Space repeat=false   { spawn "noctalia msg panel-toggle launcher"; }
 
-    Mod+Space repeat=false   { spawn-sh "noctalia msg panel-toggle launcher"; }
+    // Mod+Space repeat=false   { spawn-sh "noctalia msg panel-toggle launcher"; }
     Mod+C repeat=false       { spawn-sh "noctalia msg panel-toggle clipboard"; }
     Mod+W repeat=false       { spawn-sh "noctalia msg panel-toggle launcher /win"; }
-    Mod+I repeat=false       { spawn-sh "/home/akshit/launcherscripts/first.sh"; }
+    Mod+D repeat=false       { spawn-sh "/home/akshit/launcherscripts/first.sh"; }
     Mod+P repeat=false       { spawn-sh "noctalia msg panel-toggle control-center system"; }
 
     Mod+F repeat=false       { maximize-column; }
     Mod+Shift+F repeat=false { maximize-window-to-edges; }
     Mod+M repeat=false       { spawn-sh "noctalia msg bar-toggle"; }
 
-    Mod+Z repeat=false       { power-off-monitors; }
+    // Mod+Z repeat=false       { power-off-monitors; }
+    Mod+Z repeat=false       { spawn-sh "/home/akshit/launcherscripts/brightness.sh" }
     Mod+X repeat=false       { spawn-sh "noctalia msg panel-toggle session"; }
     Mod+Shift+Z repeat=false { spawn-sh "systemctl suspend"; }
     Mod+Shift+X repeat=false { spawn-sh "systemctl poweroff"; }

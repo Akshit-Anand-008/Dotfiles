@@ -18,7 +18,7 @@ input {
         // numlock
     }
     touchpad {
-        // off
+        off
         tap
         dwt
         // dwtp
