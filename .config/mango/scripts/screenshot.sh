@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 mkdir -p "$HOME/Pictures/Screenshots"
-filepath="$HOME/Pictures/Screenshots/$(date +%Y%m%d%H%M%S).png"
+filepath="$HOME/Pictures/Screenshots/Screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
 
 case "${1:-fullscreen}" in
   region)

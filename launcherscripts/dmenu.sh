@@ -18,30 +18,34 @@ myopen(){
 
 options=(
 	"$wifi"
+	Bluetooth
 	Calculator
 	Files
 )
 
-selection=$(printf '%s\n' "${options[@]}" | fuzzel --dmenu)
+selection=$(printf '%s\n' "${options[@]}" | fuzzel --dmenu) || exit 0
 
 case "$selection" in
 	"Calculator")
-	alacritty --class="Calculator" -e fend;;
+		alacritty --class="Calculator" -e fend;;
 
 	"Files")
-	ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
-	myopen "$ans";;
-	# alacritty --title="nnn" -e nnn -p "$NNN_PICK" "$HOME"
-	# ans=$(cat "$NNN_PICK")
-	# myopen "$ans";;
+		ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
+		myopen "$ans";;
+		# alacritty --title="nnn" -e nnn -p "$NNN_PICK" "$HOME"
+		# ans=$(cat "$NNN_PICK")
+		# myopen "$ans";;
 
 	"$wifi")
-	nmcli radio wifi on
-	"$HOME/launcherscripts/wifi.sh";;
+		nmcli radio wifi on
+		"$HOME/launcherscripts/wifi.sh";;
+
+	Bluetooth)
+		alacritty --class="FTerm" -e bluetui;;
 
 	*)
-	result=$(echo "scale=2;$selection" | bc -l)
-	"$result" | wl-copy
-	notify-send "$result"
-	exit 0 ;;
+		result=$(echo "scale=2;$selection" | bc -l)
+		echo -n "$result" | wl-copy
+		notify-send "$result"
+		exit 0 ;;
 esac

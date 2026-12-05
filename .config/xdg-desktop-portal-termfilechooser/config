@@ -1,6 +1,6 @@
 [filechooser]
 cmd=$HOME/bin/nnn-wrapper.sh
 default_dir=$HOME
-env=TERMCMD=alacritty -T nnn -e
+env=TERMCMD=alacritty --class nnn -e
 open_mode=suggested
 save_mode=last
