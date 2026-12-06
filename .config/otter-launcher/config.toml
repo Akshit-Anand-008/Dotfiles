@@ -1,0 +1,107 @@
+# Source Code: https://github.com/kuokuo123/otter-launcher
+
+# Recommended to be used in companion with fsel or sway-launcher-desktop to launch desktop applications
+
+[general]
+height = 15 # the total lines that otter-launcher should occupy; 0 to be fullscreen
+empty_module = "app" # module to run with an empty prompt
+default_module = "app" # module to run when no module is matched
+alternative_module = "" # module to run with alt+enter
+control_module = "" # module to run with ctrl+enter
+exec_cmd = "sh -c" # your chosen shell, eg. "zsh -c" for zsh
+vi_mode = false # true for vi keybinds, false emacs keybinds
+cheatsheet_entry = "?" # the key to show configured modules
+cheatsheet_viewer = "less -R; clear" # command to show cheatsheet; through piping stdout
+external_editor = "vi" # ctrl+x ctrl+e (or v in vi normal mode)
+
+
+[interface]
+# options for the layout
+padding = [0, 1, 0, 1] # pad with columns/lines, [top, right, down, left]
+# use three quotes to write longer codes; ANSI color codes and shell expansion are allowed
+header = """
+$(
+load=$(awk 'NR == 1 {print $1"%"}' /proc/loadavg)
+mem=$(free -h | awk 'NR == 2 {print $3}' | sed 's/Gi/0G/')
+CUR_WIFI=$(nmcli -t -f TYPE,NAME con show --active | rg -vw 'lo' | head -n 1 | cut -d: -f2-)
+wifi="${CUR_WIFI:-Disconnected}"
+
+left="$USER@$HOSTNAME"
+left="> $left"
+right="> $wifi"
+
+gap=$(( COLUMNS - ${#left} - ${#right} ))
+(( gap < 0 )) && gap=0
+
+printf '\x1b[34;1m> \x1b[0m%s@%s%*s\x1b[31;1m> \x1b[0m%s' "$USER" "$HOSTNAME" "$gap" '' "$wifi")"""
+# available [color options](https://docs.rs/ratatui/latest/ratatui/prelude/enum.Color.html)
+header_color = "blue"
+# options for input field
+prompt_sign = "> "
+prompt_sign_color = "blue"
+placeholder = "type & search"
+# options for selectable suggestions
+suggestion_mode = "list" # available options: list, hint
+suggestion_position = "bottom" # to the input field; options: top, bottom
+prefix_color = "yellow"
+prefix_padding = 3 # pad with spaces to have uniformed width
+description_color = "reset"
+selection_prefix = "▌ " # shown for the selected
+selection_prefix_color = "red"
+inverse_selection = true # highlight the selected
+list_prefix = "  " # shown for the not selected
+list_prefix_color = "reset"
+indicator_args = "" # shown for modules taking arguments
+indicator_bare = "" # for those not taking arguments
+indicator_color = "red"
+scrollbar = true
+# options for separator
+separator = true # draw a line between intput field and suggestion list; only affect list mode
+# separator_label = "  otter "
+
+[image]
+format = "symbol" # graphics protocols to use; options: kitty, sixel, iterm2, symbol
+path = "" # path to the image file
+width = 12 # the size of image; count columns for horizontal layout, lines for vertical layout
+position = "left" # image placement; options: left, right, top, bottom
+padding = [0, 0, 0, 0] # [top, right, down, left]
+
+# if with_argument is true, {} in cmd will be replaced with user input. if not explicitly set, taken as false.
+# with_argument = true
+
+# url_encode should be true when calling webpages; this ensures special characters in url being readable to browsers; taken as false if not explicitly set
+# url_encode = true
+
+# run cmd in a forked shell as opposed to as a child process (simply by prepending setsid -f to the configured cmd); useful for launching gui programs; taken as false if not explicitly set
+# unbind_proc = true
+
+[[modules]]
+description = "Dictionary"
+prefix = "d"
+cmd = "alacritty -e sh -c 'sdcv -n {} | bat --style=plain --language=YAML'"
+with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "Files"
+prefix = "f"
+cmd = "fd -t f -C $HOME | fzf | setsid -f xargs -r -I [] myopen '[]'"
+
+[[modules]]
+description = "Calculator"
+prefix = "c"
+cmd = "/home/akshit/.config/otter-launcher/calc.sh '{}'"
+with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "WIFI"
+prefix = "w"
+cmd = "/home/akshit/launcherscripts/wifi.sh"
+unbind_proc = true
+
+[[modules]]
+description = "Bluetooth"
+prefix = "b"
+cmd = "alacritty --class 'fterm' -e bluetui"
+unbind_proc = true
