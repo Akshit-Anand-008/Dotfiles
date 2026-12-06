@@ -4,23 +4,12 @@ export CUR_WIFI=$(nmcli -t -f TYPE,NAME con show --active | rg -vw 'lo' | head -
 prompt_label="${CUR_WIFI:-Disconnected}"
 wifi="WIFI [$prompt_label]"
 
-myopen(){
-	local file="$1"
-	local mime
-	mime=$(file -biL "$file")
-	case "$mime" in
-		*text*|*empty*|application/json|application/xml)
-			alacritty -e "${VISUAL:-nvim}" "$file" ;;
-		*)
-			xdg-open "$file" &>/dev/null & ;;
-	esac
-}
-
 options=(
 	"$wifi"
 	Bluetooth
 	Calculator
 	Files
+	Dictionary
 )
 
 selection=$(printf '%s\n' "${options[@]}" | fuzzel --dmenu) || exit 0
@@ -32,7 +21,7 @@ case "$selection" in
 	"Files")
 		ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
 		myopen "$ans";;
-		# alacritty --title="nnn" -e nnn -p "$NNN_PICK" "$HOME"
+		# alacritty --class=fterm -e nnn -p "$NNN_PICK" "$HOME"
 		# ans=$(cat "$NNN_PICK")
 		# myopen "$ans";;
 
@@ -41,11 +30,15 @@ case "$selection" in
 		"$HOME/launcherscripts/wifi.sh";;
 
 	Bluetooth)
-		alacritty --class="FTerm" -e bluetui;;
+		alacritty --class="fterm" -e bluetui;;
+
+	Dictionary)
+		export SDCV_PAGER="bat --style=plain --language=YAML"
+		alacritty -e sdcv;;
 
 	*)
-		result=$(echo "scale=2;$selection" | bc -l)
-		echo -n "$result" | wl-copy
+		result=$(fend --eval "$selection")
+		wl-copy "$result"
 		notify-send "$result"
 		exit 0 ;;
 esac
