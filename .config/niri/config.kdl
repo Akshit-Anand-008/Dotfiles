@@ -102,6 +102,6 @@ layer-rule {
     }
 }
 
-include "noctalia.kdl"
-include "window_rules.kdl"
+include "rules.kdl"
 include "binds.kdl"
+include "noctalia.kdl"

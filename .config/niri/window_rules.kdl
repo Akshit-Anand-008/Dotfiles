@@ -28,7 +28,7 @@ window-rule {
 }
 
 window-rule {
-    match title="nnn"
+    match app-id="nnn"
     open-maximized-to-edges false
     open-floating true
 }
