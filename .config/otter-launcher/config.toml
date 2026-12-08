@@ -4,8 +4,8 @@
 
 [general]
 height = 15 # the total lines that otter-launcher should occupy; 0 to be fullscreen
-empty_module = "app" # module to run with an empty prompt
-default_module = "app" # module to run when no module is matched
+empty_module = "f" # module to run with an empty prompt
+default_module = "f" # module to run when no module is matched
 alternative_module = "" # module to run with alt+enter
 control_module = "" # module to run with ctrl+enter
 exec_cmd = "sh -c" # your chosen shell, eg. "zsh -c" for zsh
@@ -76,26 +76,7 @@ padding = [0, 0, 0, 0] # [top, right, down, left]
 # unbind_proc = true
 
 [[modules]]
-description = "Dictionary"
-prefix = "d"
-cmd = "alacritty -e sh -c 'sdcv -n {} | bat --style=plain --language=YAML'"
-with_argument = true
-unbind_proc = true
-
-[[modules]]
-description = "Files"
-prefix = "f"
-cmd = "fd -t f -C $HOME | fzf | setsid -f xargs -r -I [] myopen '[]'"
-
-[[modules]]
-description = "Calculator"
-prefix = "c"
-cmd = "/home/akshit/.config/otter-launcher/calc.sh '{}'"
-with_argument = true
-unbind_proc = true
-
-[[modules]]
-description = "WIFI"
+description = "WiFi"
 prefix = "w"
 cmd = "/home/akshit/launcherscripts/wifi.sh"
 unbind_proc = true
@@ -104,4 +85,24 @@ unbind_proc = true
 description = "Bluetooth"
 prefix = "b"
 cmd = "alacritty --class 'fterm' -e bluetui"
+unbind_proc = true
+
+[[modules]]
+description = "Calculator"
+prefix = "c"
+cmd = "/home/akshit/.config/otter-launcher/calc.sh {}"
+with_argument = true
+unbind_proc = true
+
+[[modules]]
+description = "Files"
+prefix = "f"
+cmd = "/home/akshit/.config/otter-launcher/file.sh {}"
+with_argument = true
+
+[[modules]]
+description = "Dictionary"
+prefix = "d"
+cmd = "/home/akshit/.config/otter-launcher/dict.sh {}"
+with_argument = true
 unbind_proc = true

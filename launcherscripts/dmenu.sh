@@ -2,7 +2,7 @@
 
 export CUR_WIFI=$(nmcli -t -f TYPE,NAME con show --active | rg -vw 'lo' | head -n 1 | cut -d: -f2-)
 prompt_label="${CUR_WIFI:-Disconnected}"
-wifi="WIFI [$prompt_label]"
+wifi="WiFi [$prompt_label]"
 
 options=(
 	"$wifi"
@@ -12,7 +12,7 @@ options=(
 	Dictionary
 )
 
-selection=$(printf '%s\n' "${options[@]}" | fuzzel --dmenu) || exit 0
+selection=$(printf '%s\n' "${options[@]}" | fuzzel --lines 5 --dmenu) || exit 0
 
 case "$selection" in
 	"Calculator")
@@ -33,8 +33,9 @@ case "$selection" in
 		alacritty --class="fterm" -e bluetui;;
 
 	Dictionary)
-		export SDCV_PAGER="bat --style=plain --language=YAML"
-		alacritty -e sdcv;;
+		# export SDCV_PAGER="bat --style=plain"
+		export SDCV_PAGER="less"
+		alacritty --class="Dictionary" -e sdcv;;
 
 	*)
 		result=$(fend --eval "$selection")

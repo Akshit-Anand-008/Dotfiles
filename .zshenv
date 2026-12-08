@@ -37,4 +37,4 @@ export NNN_SEL='/tmp/.sel'
 export NNN_PICK='/tmp/.pick'
 
 # Others
-export SDCV_PAGER="bat --style=plain --language=YAML"
+export SDCV_PAGER="less"

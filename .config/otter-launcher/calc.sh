@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 
 par="$*"
-if [ -z "$str" ] || [[ "$str" =~ ^[[:space:]]*$ ]]; then
+if [[ -z "${par// /}" ]]; then
 	alacritty -e fend;
 else
 	result=$(fend --eval "$par")
