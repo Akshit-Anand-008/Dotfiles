@@ -19,7 +19,7 @@ case "$selection" in
 		alacritty --class="Calculator" -e fend;;
 
 	"Files")
-		ans=$(fd -t f -C "$HOME" | fuzzel -d) || exit 0;
+		ans=$(fd -t f -C "$HOME" | fuzzel --width=55 --dmenu) || exit 0;
 		myopen "$ans";;
 		# alacritty --class=fterm -e nnn -p "$NNN_PICK" "$HOME"
 		# ans=$(cat "$NNN_PICK")
