@@ -30,7 +30,7 @@ case "$selection" in
 		"$HOME/launcherscripts/wifi.sh";;
 
 	Bluetooth)
-		alacritty --class="fterm" -e bluetui;;
+		alacritty --class="bigterm" -e bluetui;;
 
 	Dictionary)
 		# export SDCV_PAGER="bat --style=plain"

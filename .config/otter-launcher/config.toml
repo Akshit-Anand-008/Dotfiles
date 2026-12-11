@@ -84,7 +84,7 @@ unbind_proc = true
 [[modules]]
 description = "Bluetooth"
 prefix = "b"
-cmd = "alacritty --class 'fterm' -e bluetui"
+cmd = "alacritty --class=bigterm -e bluetui"
 unbind_proc = true
 
 [[modules]]
