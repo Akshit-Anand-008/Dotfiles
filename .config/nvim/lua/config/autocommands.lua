@@ -53,7 +53,7 @@ vim.api.nvim_create_autocmd("FileType", {
 
 -- Higlight on yank
 vim.api.nvim_create_autocmd("TextYankPost", {
-	callback = function() vim.hl.on_yank() end,
+	callback = function() vim.hl.hl_op() end,
 })
 
 -- Force options

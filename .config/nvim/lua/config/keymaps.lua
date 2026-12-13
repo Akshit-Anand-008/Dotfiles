@@ -12,6 +12,9 @@ keymap('n', "<Esc>", function()
 	vim.cmd.update()
 end)
 
+keymap('n', "<C-o>", "<C-o>zz")
+keymap('n', "<C-i>", "<C-i>zz")
+
 keymap('n', "<S-CR>", "O<Esc>")
 keymap('n', "<CR>", function()
 	return (vim.bo.buftype == "nofile") and "<CR>" or "o<Esc>"
@@ -43,8 +46,9 @@ keymap('n', "L", vim.cmd.bnext)
 keymap('n', "H", vim.cmd.bprev)
 keymap('n', "M", "<cmd>b#<CR>")
 
-keymap({ 'x', 'o' }, 'il', ":<C-u>normal! ^vg_<CR>", { silent = true })
-keymap({ 'x', 'o' }, 'ig', ":<C-u>normal! ggVG<CR>", { silent = true })
+-- keymap({ 'x', 'o' }, 'il', ":<C-u>normal! ^vg_<CR>", { silent = true })
+-- keymap({ 'x', 'o' }, 'ig', ":<C-u>normal! ggVG<CR>", { silent = true })
+keymap({ 'x', 'o' }, 'ig', "al", { silent = true })
 
 keymap('n', "gl", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 

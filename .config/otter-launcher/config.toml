@@ -21,19 +21,12 @@ padding = [0, 1, 0, 1] # pad with columns/lines, [top, right, down, left]
 # use three quotes to write longer codes; ANSI color codes and shell expansion are allowed
 header = """
 $(
-load=$(awk 'NR == 1 {print $1"%"}' /proc/loadavg)
-mem=$(free -h | awk 'NR == 2 {print $3}' | sed 's/Gi/0G/')
 CUR_WIFI=$(nmcli -t -f TYPE,NAME con show --active | rg -vw 'lo' | head -n 1 | cut -d: -f2-)
 wifi="${CUR_WIFI:-Disconnected}"
+printf '\x1b[31;1m> \x1b[0m%s' "$wifi"
+)
+"""
 
-left="$USER@$HOSTNAME"
-left="> $left"
-right="> $wifi"
-
-gap=$(( COLUMNS - ${#left} - ${#right} ))
-(( gap < 0 )) && gap=0
-
-printf '\x1b[34;1m> \x1b[0m%s@%s%*s\x1b[31;1m> \x1b[0m%s' "$USER" "$HOSTNAME" "$gap" '' "$wifi")"""
 # available [color options](https://docs.rs/ratatui/latest/ratatui/prelude/enum.Color.html)
 header_color = "blue"
 # options for input field

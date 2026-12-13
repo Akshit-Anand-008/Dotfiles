@@ -2,7 +2,7 @@
 
 par="$*"
 if [[ -z "${par// /}" ]]; then
-	alacritty -e fend;
+	$TERMINAL --app-id="fterm" -e fend;
 else
 	result=$(fend --eval "$par")
 	wl-copy "$result"

@@ -2,8 +2,8 @@
 
 par="$*"
 if [[ -z "${par// /}" ]]; then
-	alacritty --class="Dictionary" -e sdcv;
+	$TERMINAL --class="bigterm" -e sdcv;
 else
 	echo "$par"
-	alacritty --class="Dictionary" -e sh -c "sdcv -n $par | less"
+	$TERMINAL --class="bigterm" -e sh -c "sdcv -n $par | less"
 fi

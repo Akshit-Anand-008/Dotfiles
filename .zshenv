@@ -16,7 +16,7 @@ export LC_ALL=en_US.UTF-8
 export EDITOR=nvim
 export VISUAL=nvim
 export MANPAGER="nvim +Man!"
-export TERMINAL=alacritty
+export TERMINAL=foot
 
 # Directories
 export NB_DIR="$HOME/NoteBooks"
