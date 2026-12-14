@@ -1,0 +1,7 @@
+export NNN_OPTS="QAEeu"
+export NNN_PLUG='s:fzplug;e:openall;x:togglex;f:fzopen;d:fzcd;l:fzlaunch'
+export NNN_BMS="d:$HOME/Downloads/"
+export NNN_OPENER="$HOME/bin/nuke"
+export NNN_FIFO='/tmp/nnn.fifo'
+export NNN_SEL='/tmp/.sel'
+export NNN_PICK='/tmp/.pick'
