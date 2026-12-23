@@ -20,20 +20,17 @@ keymap('n', "<CR>", function()
 	return (vim.bo.buftype == "nofile") and "<CR>" or "o<Esc>"
 end, { expr = true })
 
-keymap({ 'n', 'x' }, "j", function()
-	return vim.v.count > 1 and "m'" .. vim.v.count .. "j" or "j"
-end, { expr = true })
-keymap({ 'n', 'x' }, "k", function()
-	return vim.v.count > 1 and "m'" .. vim.v.count .. "k" or "k"
-end, { expr = true })
+-- keymap({ 'n', 'x' }, "j", function()
+-- 	return vim.v.count > 1 and "m'" .. vim.v.count .. "j" or "j"
+-- end, { expr = true })
+-- keymap({ 'n', 'x' }, "k", function()
+-- 	return vim.v.count > 1 and "m'" .. vim.v.count .. "k" or "k"
+-- end, { expr = true })
 
 keymap('n', "R", [[:s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
 keymap('n', "<C-S-r>", [[:%s/\<<C-r><C-w>\>//gI<Left><Left><Left>]])
 keymap('x', "R", [[y:s/\V<C-R>=escape(@", '/\')<CR>//gI<Left><Left><Left>]])
 keymap('x', "<C-S-r>", [[y:%s/\V<C-R>=escape(@", '/\')<CR>//gI<Left><Left><Left>]])
-
-keymap({ 'n', 'x' }, "<C-j>", "gj")
-keymap({ 'n', 'x' }, "<C-k>", "gk")
 
 keymap({ 'n', 'x', 'o' }, '^', '0')
 keymap({ 'n', 'x', 'o' }, '_', '^')
@@ -48,7 +45,7 @@ keymap('n', "M", "<cmd>b#<CR>")
 
 -- keymap({ 'x', 'o' }, 'il', ":<C-u>normal! ^vg_<CR>", { silent = true })
 -- keymap({ 'x', 'o' }, 'ig', ":<C-u>normal! ggVG<CR>", { silent = true })
-keymap({ 'x', 'o' }, 'ig', "al", { silent = true })
+keymap({ 'x', 'o' }, 'ig', "al")
 
 keymap('n', "gl", vim.diagnostic.open_float, { desc = "Line Diagnostics" })
 
@@ -74,6 +71,7 @@ local function smart_print()
 end
 keymap('i', "<C-j>", smart_print, { expr = true })
 
+-- Closing
 keymap({ 'n', 'i', 'x' }, "<C-z>", vim.cmd.wqall)
 keymap('i', "<C-c>", "<Esc>")
 keymap("n", "<C-c>", function()
@@ -85,6 +83,7 @@ keymap("n", "<C-c>", function()
 	end
 end)
 
+-- Repeating last repeated macro
 keymap('n', "U", function()
 	local reg = vim.fn.reg_recorded()
 	return reg == '' and '' or ('@' .. reg)
@@ -93,3 +92,17 @@ keymap('x', "U", function()
 	if vim.fn.mode() == 'V' then return ':normal! @' .. vim.fn.reg_recorded() .. '<CR>' end
 	return 'U'
 end, { silent = true, expr = true })
+
+-- Smart move
+local function smart_move(motion)
+	return function()
+		if vim.fn.reg_recording() ~= '' or vim.fn.reg_executing() ~= '' then return motion end
+		if vim.v.count > 1 then return "m'" .. vim.v.count .. motion end
+		return vim.v.count == 0 and ('g' .. motion) or motion
+	end
+end
+keymap('n', 'j', smart_move('j'), { expr = true })
+keymap('n', 'k', smart_move('k'), { expr = true })
+
+keymap({ 'n', 'x' }, "<C-j>", "gj")
+keymap({ 'n', 'x' }, "<C-k>", "gk")

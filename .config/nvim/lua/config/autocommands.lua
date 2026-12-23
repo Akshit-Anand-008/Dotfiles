@@ -7,31 +7,25 @@ vim.api.nvim_create_autocmd("FileType", {
 		vim.opt_local.spellcapcheck = ""
 		vim.opt_local.linebreak = true
 		vim.keymap.set("i", "<C-s>", "<c-g>u<Esc>[s1z=`]a<c-g>u", { buf = 0 })
-		vim.keymap.set({ "n", "x" }, "j", "gj", { buf = 0 })
-		vim.keymap.set({ "n", "x" }, "k", "gk", { buf = 0 })
+		-- vim.keymap.set({ "n", "x" }, "j", "gj", { buf = 0 })
+		-- vim.keymap.set({ "n", "x" }, "k", "gk", { buf = 0 })
 	end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "markdown" },
-	callback = function()
-		vim.opt_local.conceallevel = 2
-	end,
+	callback = function() vim.opt_local.conceallevel = 2 end,
 })
 
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "tex" },
-	callback = function()
-		pcall(vim.keymap.del, "i", "[", { buf = 0 })
-	end,
+	callback = function() pcall(vim.keymap.del, "i", "[", { buf = 0 }) end,
 })
 
 -- Tab key default behaviour for some files
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = { "make", "tsv" },
-	callback = function()
-		vim.opt_local.expandtab = false
-	end,
+	callback = function() vim.opt_local.expandtab = false end,
 })
 
 -- Calling treesitter
