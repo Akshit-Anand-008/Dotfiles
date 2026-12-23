@@ -84,3 +84,12 @@ keymap("n", "<C-c>", function()
 		require("mini.bufremove").delete()
 	end
 end)
+
+keymap('n', "U", function()
+	local reg = vim.fn.reg_recorded()
+	return reg == '' and '' or ('@' .. reg)
+end, { expr = true })
+keymap('x', "U", function()
+	if vim.fn.mode() == 'V' then return ':normal! @' .. vim.fn.reg_recorded() .. '<CR>' end
+	return 'U'
+end, { silent = true, expr = true })

@@ -77,7 +77,7 @@ unbind_proc = true
 [[modules]]
 description = "Bluetooth"
 prefix = "b"
-cmd = "alacritty --class=bigterm -e bluetui"
+cmd = "foot --app-id=bigterm bluetui"
 unbind_proc = true
 
 [[modules]]

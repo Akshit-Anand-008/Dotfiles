@@ -1,13 +1,13 @@
 alias ..='cd ..'
 alias -- -='cd -'
 alias sp='pacman -Ss'
+alias sy='yay -Ss'
 alias cl='clear && task'
 alias q='exit'
 alias v='nvim'
 alias se='sudoedit'
 alias c='clear'
 alias z='zathura'
-alias s="setsid -f $TERMINAL --working-directory=$PWD >/dev/null 2>&1"
 alias diff='diff --color'
 alias gdb='gdb --quiet'
 alias bc="bc --quiet"
