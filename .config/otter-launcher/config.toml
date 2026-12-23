@@ -3,11 +3,11 @@
 # Recommended to be used in companion with fsel or sway-launcher-desktop to launch desktop applications
 
 [general]
-height = 15 # the total lines that otter-launcher should occupy; 0 to be fullscreen
+height = 9 # the total lines that otter-launcher should occupy; 0 to be fullscreen
 empty_module = "f" # module to run with an empty prompt
 default_module = "f" # module to run when no module is matched
 alternative_module = "" # module to run with alt+enter
-control_module = "" # module to run with ctrl+enter
+control_module = "c" # module to run with ctrl+enter
 exec_cmd = "sh -c" # your chosen shell, eg. "zsh -c" for zsh
 vi_mode = false # true for vi keybinds, false emacs keybinds
 cheatsheet_entry = "?" # the key to show configured modules
@@ -22,8 +22,8 @@ padding = [0, 1, 0, 1] # pad with columns/lines, [top, right, down, left]
 header = """
 $(
 CUR_WIFI=$(nmcli -t -f TYPE,NAME con show --active | rg -vw 'lo' | head -n 1 | cut -d: -f2-)
-wifi="${CUR_WIFI:-Disconnected}"
-printf '\x1b[31;1m> \x1b[0m%s' "$wifi"
+wifi_prompt="${CUR_WIFI:-Disconnected}"
+printf '\x1b[31;1m> \x1b[0m%s' "$wifi_prompt"
 )
 """
 
@@ -32,7 +32,7 @@ header_color = "blue"
 # options for input field
 prompt_sign = "> "
 prompt_sign_color = "blue"
-placeholder = "type & search"
+placeholder = ""
 # options for selectable suggestions
 suggestion_mode = "list" # available options: list, hint
 suggestion_position = "bottom" # to the input field; options: top, bottom
@@ -53,7 +53,7 @@ separator = true # draw a line between intput field and suggestion list; only af
 # separator_label = "  otter "
 
 [image]
-format = "symbol" # graphics protocols to use; options: kitty, sixel, iterm2, symbol
+format = "sixel" # graphics protocols to use; options: kitty, sixel, iterm2, symbol
 path = "" # path to the image file
 width = 12 # the size of image; count columns for horizontal layout, lines for vertical layout
 position = "left" # image placement; options: left, right, top, bottom
@@ -83,19 +83,19 @@ unbind_proc = true
 [[modules]]
 description = "Calculator"
 prefix = "c"
-cmd = "/home/akshit/.config/otter-launcher/calc.sh {}"
+cmd = "/home/akshit/.config/otter-launcher/calc.sh '{}'"
 with_argument = true
 unbind_proc = true
 
 [[modules]]
 description = "Files"
 prefix = "f"
-cmd = "/home/akshit/.config/otter-launcher/file.sh {}"
+cmd = "/home/akshit/.config/otter-launcher/file.sh '{}'"
 with_argument = true
 
 [[modules]]
 description = "Dictionary"
 prefix = "d"
-cmd = "/home/akshit/.config/otter-launcher/dict.sh {}"
+cmd = "/home/akshit/.config/otter-launcher/dict.sh '{}'"
 with_argument = true
 unbind_proc = true

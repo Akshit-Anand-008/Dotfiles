@@ -6,6 +6,6 @@ if [[ -z "${par// /}" ]]; then
 else
 	file=$(fd -t f --search-path "$HOME" | fzf --filter="$par" | head -n 1)
 	if [[ -n "$file" ]]; then
-		setsid -f myopen "$file" >/dev/null 2>&1
+		setsid -f myopen "$file" </dev/null >/dev/null 2>&1
 	fi
 fi
