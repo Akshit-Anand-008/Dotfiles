@@ -17,6 +17,7 @@ export EDITOR=nvim
 export VISUAL=nvim
 export MANPAGER="nvim +Man!"
 export TERMINAL=foot
+export TERM=foot
 
 # Directories
 export NB_DIR="$HOME/NoteBooks"

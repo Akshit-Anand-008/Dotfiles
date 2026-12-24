@@ -101,8 +101,8 @@ local function smart_move(motion)
 		return vim.v.count == 0 and ('g' .. motion) or motion
 	end
 end
-keymap('n', 'j', smart_move('j'), { expr = true })
-keymap('n', 'k', smart_move('k'), { expr = true })
+keymap({ 'n', 'x' }, 'j', smart_move('j'), { expr = true })
+keymap({ 'n', 'x' }, 'k', smart_move('k'), { expr = true })
 
 keymap({ 'n', 'x' }, "<C-j>", "gj")
 keymap({ 'n', 'x' }, "<C-k>", "gk")
