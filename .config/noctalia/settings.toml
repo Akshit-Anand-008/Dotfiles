@@ -262,7 +262,7 @@ builtin = "Tokyo-Night"
 source = "builtin"
 
     [theme.templates]
-    builtin_ids = [ "btop", "gtk3", "gtk4", "luciole", "mango", "niri" ]
+    builtin_ids = [ "luciole" ]
     community_ids = [ "fuzzel" ]
     enable_builtin_templates = true
     enable_community_templates = true

@@ -105,4 +105,3 @@ layer-rule {
 include "rules.kdl"
 include "binds.kdl"
 
-include "noctalia.kdl"
